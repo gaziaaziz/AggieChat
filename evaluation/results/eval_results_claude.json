@@ -1,0 +1,2185 @@
+{
+  "dataset": "AggieChat/aggiechat_eval_set.csv",
+  "answer_model": "llama3.2:1b",
+  "judge_provider": "TAMUS AI",
+  "judge_model": "protected.Claude-Sonnet-5",
+  "num_examples": 60,
+  "context_k": 5,
+  "summary": {
+    "correctness": {
+      "mean_1_to_5": 2.417,
+      "mean_percent": 35.4
+    },
+    "faithfulness": {
+      "mean_1_to_5": 2.633,
+      "mean_percent": 40.8
+    },
+    "answer_relevance": {
+      "mean_1_to_5": 2.7,
+      "mean_percent": 42.5
+    },
+    "context_relevance": {
+      "mean_1_to_5": 2.733,
+      "mean_percent": 43.3
+    },
+    "response_behavior_accuracy_percent": 36.7,
+    "source_retrieval_at_context_k": {
+      "precision": 0.525,
+      "recall": 0.544,
+      "f1": 0.534,
+      "true_positives": 31,
+      "false_positives": 28,
+      "false_negatives": 26,
+      "answerable_examples": 57
+    },
+    "pipeline_grounded_rate_percent": 98.3
+  },
+  "results": [
+    {
+      "id": "1",
+      "question": "Who was named editor in chief of The Battalion's first issue?",
+      "reference_answer": "E. L. Bruce was named editor in chief. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "According to the excerpts, E. L. Bruce was named the editor in chief of the battalion's first issue.\n\n**Sources**\n- The Battalion, October 1, 1893, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1893-10-01/ed-1/seq-1/)\n- The Battalion, September 13, 1978, Page 2 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-2/)\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1893-10-01_seq1",
+        "sn86088544_1950-11-06_seq1",
+        "sn86088544_1978-09-13_seq2"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Correctly identifies E. L. Bruce as editor in chief, matching reference."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Claim directly supported by the 1893-10-01 excerpt text."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question asked."
+        },
+        "context_relevance": {
+          "score": 3,
+          "reason": "First excerpt is highly relevant; the other two (1978, 1950) are unrelated and not needed."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question answered correctly with support from the relevant excerpt."
+        }
+      }
+    },
+    {
+      "id": "2",
+      "question": "Why did the first issue say The Battalion was being started?",
+      "reference_answer": "The editors said The Journal had become defunct and that cadets should still have a paper to be proud of. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "The first issue of The Battalion, dated October 1, 1893, stated that it was being started because the College Station, Texas, \"valued its paper to see that the cadets will yet have a paper to be proud of.\"\n\n**Sources**\n- The Battalion, October 1, 1893, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1893-10-01/ed-1/seq-1/)\n- The Battalion, October 1, 1893, Page 3 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1893-10-01/ed-1/seq-3/)\n- The Battalion, September 13, 1978, Page 9 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-9/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1893-10-01_seq1",
+        "sn86088544_1893-10-01_seq3",
+        "sn86088544_1978-09-13_seq9"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 2,
+          "reason": "Mentions cadets having a paper to be proud of, but omits the key reason (The Journal became defunct) and garbles the quote awkwardly."
+        },
+        "faithfulness": {
+          "score": 2,
+          "reason": "Partially supported by excerpt text but misattributes the statement and omits the defunct Journal cause, creating a confusing paraphrase."
+        },
+        "answer_relevance": {
+          "score": 3,
+          "reason": "Addresses the question but incompletely, missing the core reason."
+        },
+        "context_relevance": {
+          "score": 3,
+          "reason": "The 1893-10-01 page 1 excerpt is directly relevant; the other two retrieved excerpts (page 3 and 1978 issue) are irrelevant noise."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question is answerable and partially supported, but the answer is incomplete/garbled, missing the defunct Journal reason explicitly stated in the excerpt."
+        }
+      }
+    },
+    {
+      "id": "3",
+      "question": "How long had Lieutenant Morse served as commandant, and how much was his service extended?",
+      "reference_answer": "Morse had served as commandant for three years, and his time was extended by another year. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "No factual answer provided; fails to state the reference facts."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so no claims are supported by evidence; the answer makes no factual claims but also provides no grounded information."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The response is a generic introduction/help message, not addressing the specific question about Lieutenant Morse."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved at all, so there is no evidence relevant to the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable per the reference, but the system failed to retrieve any evidence and did not attempt to answer or clearly state inability to find the information; instead it gave an unrelated generic response."
+        }
+      }
+    },
+    {
+      "id": "4",
+      "question": "Who headed the English department, and what writing or literary opportunities were planned for students?",
+      "reference_answer": "Professor Hutson headed the English department. The issue mentioned orations for each class, opportunities to write essays, and Shakespeare plays and other literary works as upcoming features. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "No factual answer provided; fails to mention Hutson or literary plans."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No claims made from excerpts, since none were retrieved."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "Response does not address the question at all, just a generic intro."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved to support any answer."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question is answerable per the reference, but the system failed to retrieve or provide any answer, defaulting to a generic non-answer instead of attempting retrieval or declining explicitly."
+        }
+      }
+    },
+    {
+      "id": "5",
+      "question": "What did the 1893 issue say about baseball at the college, and what reasons did it give?",
+      "reference_answer": "The issue said baseball was declining and that the college had not had an unquestionably good team for two years. It cited the departure of key players and a weak revival effort that lacked corps cooperation, started late, and practiced infrequently. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "The 1893 issue of The Battalion did not mention baseball at the college.\n\n**Sources**\n- The Battalion, October 1, 1893, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1893-10-01/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1893-10-01_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The reference indicates the issue did discuss baseball's decline and specific reasons, but the answer claims no mention at all, contradicting the reference."
+        },
+        "faithfulness": {
+          "score": 2,
+          "reason": "The retrieved excerpt provided is only a masthead/salutatory section and doesn't show baseball content, so the claim of no mention is consistent with this excerpt, but the excerpt is incomplete and doesn't represent the full issue."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "The answer addresses the question but gives an incorrect negative response rather than engaging with the actual content about baseball."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "The retrieved excerpt is only the newspaper's masthead and salutatory, not the baseball content described in the reference, so it fails to provide relevant evidence."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable per the reference, but the system incorrectly claims no mention of baseball instead of retrieving and reporting the actual content."
+        }
+      }
+    },
+    {
+      "id": "6",
+      "question": "Who sponsored the 29th Annual All-Aggie Rodeo, and about how many spectators attended?",
+      "reference_answer": "The Saddle and Sirloin Club sponsored the rodeo, and about 500 spectators watched despite the cold, windy weather. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "The 29th Annual All-aggie Rodeo was sponsored by the Sad-! Sirloin Club.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)\n- The Battalion, April 30, 1964, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1964-04-30/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1",
+        "sn86088544_1964-04-30_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 2,
+          "reason": "Correctly names Saddle and Sirloin Club (though garbled as 'Sad-! Sirloin Club'), but fails to mention the ~500 spectators, which is half the question."
+        },
+        "faithfulness": {
+          "score": 3,
+          "reason": "The sponsor claim is supported by the excerpt, but the answer omits the attendance figure that was available in the retrieved text."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "Only partially addresses the question; ignores the spectator count portion entirely."
+        },
+        "context_relevance": {
+          "score": 3,
+          "reason": "The 1950 excerpt is highly relevant and contains both answers; the 1964 excerpt is irrelevant to this question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question was answerable and partially answered, but the answer is incomplete, omitting the spectator count that was clearly present in the retrieved evidence."
+        }
+      }
+    },
+    {
+      "id": "7",
+      "question": "Which rodeo events did Maxie Overstreet place in, and what were his results?",
+      "reference_answer": "Overstreet placed first in steer wrestling, second in calf roping, second in bull riding, and fourth in bareback bronc riding. He was also named Best All Around Cowboy. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "Maxie Overstreet placed in the following rodeo events:\n\n- Steer wrestling\n- Calf roping\n- Wild cow milking\n- Bull riding\n\n**Sources**\n- The Battalion, November 6, 1950, Page 4 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-4/)\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1",
+        "sn86088544_1950-11-06_seq4"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 2,
+          "reason": "Answer omits his 4th place in bareback bronc riding and the specific placements (1st steer wrestling, 2nd calf roping, 2nd bull riding) that are in the reference, and incorrectly includes 'wild cow milking' which the excerpts do not show him placing in."
+        },
+        "faithfulness": {
+          "score": 2,
+          "reason": "Steer wrestling and calf roping placements are supported; bull riding is mentioned in the text but without detail; wild cow milking is not supported by any excerpt showing Overstreet's involvement, and bareback bronc riding (where he placed 4th) is omitted despite being clearly in the excerpts."
+        },
+        "answer_relevance": {
+          "score": 3,
+          "reason": "Addresses the question about events and results but gives an incomplete and partly inaccurate list without specific placements."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "The retrieved excerpts contain full rodeo results including Overstreet's placements in bareback riding, calf roping, and steer wrestling, directly relevant to the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable and excerpts contain the correct detailed results, but the answer provides an incomplete and partially incorrect list, failing to reflect the supported facts."
+        }
+      }
+    },
+    {
+      "id": "8",
+      "question": "Who was selected Rodeo Queen, where was she from, and how were candidates judged?",
+      "reference_answer": "Mrs. Pat Mitchell of Aspermont was selected Rodeo Queen. Candidates were judged on riding ability and performance in the arena. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "Based on the excerpts provided, the following information can be determined:\n\n- The rodeo queen was selected from a group of four finalists presented at the informal dance Saturday afternoon in the MSC Ball Room.\n- The finalists were:\n  1. Pat Parker, 49th graduate of TSOW\n  2. Ann Mai, senior class\n  3. Tom Coin, SMU\n  4. Helen Woodard, sophomore agriculture at Houston\n- The selection process was judged by a committee of four non-students and six students.\n- The committee members were:\n  1. Bill Parse, president of Student Senate\n  2. Clayton Selph, coeditor of The Battalion\n  3. Bob Allen, civilian vice-president of the senior class\n  4. Dick Ingels, vice-president of the MSC Council\n  5. Ken from Dallas\n  6. Lt. Col J. V. Roddy of the Military Science Department\n  7. C. G. \u201cSpike\u201d White, assistant to the Dean of Men for Student Activities\n  8. Dick Hervey, president of the Former 'Students Association\n  9. Miss Betty Bolander, assistant social director of the MSC\n- The judges were composed of:\n  1. Four non-students:\n    a. Lt. Col J. V. Roddy of the Military Science Department\n    b. C. G. \u201cSpike\u201d White, assistant to the Dean of Men for Student Activities\n    c. Dick Hervey, president of the Former 'Students Association\n    d. Miss Betty Bolander, assistant social director of the MSC\n  2. Six students:\n    a. Bill Parse, president of Student Senate\n    b. Clayton Selph, coeditor of The Battalion\n    c. Bob Allen, civilian vice-president of the senior class\n    d. Dick Ingels, vice-president of the MSC Council\n    e. Ken from Dallas\n    f. Pat Parker, 49th graduate of TSOW\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "Answer confuses the '75th Anniversary Queen' contest with the Rodeo Queen; it never names Mrs. Pat Mitchell of Aspermont or states judging was on riding ability and arena performance, which is clearly present in the excerpts."
+        },
+        "faithfulness": {
+          "score": 2,
+          "reason": "The details about the Anniversary Queen finalists and judges are accurate to the excerpts, but they are misapplied as if answering the Rodeo Queen question, misrepresenting the source content's relevance."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The response answers a different question (Anniversary Queen selection) rather than the Rodeo Queen question asked."
+        },
+        "context_relevance": {
+          "score": 4,
+          "reason": "The retrieved excerpts do contain the correct answer (Mrs. Pat Mitchell of Aspermont, judged on riding ability and arena performance) directly in the first and third excerpts, making them highly relevant, though the answer failed to use them."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question was answerable and the correct information was in the excerpts, but the answer failed to extract it and instead answered a different, unrelated contest."
+        }
+      }
+    },
+    {
+      "id": "9",
+      "question": "What programs did the A&M Institute of Statistics report during its first year of full operation, and who was its director?",
+      "reference_answer": "The institute reported programs in teaching through the doctoral level, on-campus advisory or consultation services, and statistical research. Its director was H. O. Hartley. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "No answer provided; fails to state programs or director."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No factual claims tied to retrieved excerpts; response is generic and unsupported."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "Response does not address the question at all, just offers general help."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so no evidence is provided."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question is answerable per reference, but system failed to retrieve or provide an answer, instead giving a generic deflection rather than acknowledging inability to find specific info or attempting answer."
+        }
+      }
+    },
+    {
+      "id": "10",
+      "question": "How did Dr. Wortham define reliability, and what could reliability analysis help determine?",
+      "reference_answer": "Wortham described reliability as the study of failures, failure mechanisms, and their statistical characteristics. It could help estimate how long a component such as a transistor or a system such as a rocket would perform. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "No answer about Wortham's definition of reliability was given; the reference facts are entirely absent."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No claims are made based on retrieved excerpts, and no excerpts were retrieved to support any factual claim."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The response is a generic introduction to the archive system, not an answer to the specific question asked."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved at all, so there is no evidence relevant to the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable per the index, but instead of attempting to answer or explicitly declining due to lack of evidence, the system gave an unrelated generic prompt."
+        }
+      }
+    },
+    {
+      "id": "11",
+      "question": "Who was scheduled to perform at Texas A&M, where, and when?",
+      "reference_answer": "Folk singer-songwriter Don Sanders was scheduled to perform at the Basement Coffeehouse that weekend. (The Battalion, 1978-09-13, p. 1)",
+      "answer": "Based on the provided excerpts, the answer is:\n\nThe answer is \"Sanders\", who will perform at Texas A&M University.\n\n**Sources**\n- The Battalion, September 13, 1978, Page 6 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-6/)\n- The Battalion, April 30, 1964, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1964-04-30/ed-1/seq-1/)\n- The Battalion, September 13, 1978, Page 8 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-8/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1978-09-13_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1",
+        "sn86088544_1950-11-06_seq4",
+        "sn86088544_1964-04-30_seq1",
+        "sn86088544_1978-09-13_seq6",
+        "sn86088544_1978-09-13_seq8"
+      ],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 2,
+          "reason": "Identifies Don Sanders but omits location (Basement Coffeehouse) and specific date (Friday/Saturday that week), both present in the excerpt."
+        },
+        "faithfulness": {
+          "score": 3,
+          "reason": "The claim that 'Sanders' will perform at Texas A&M is supported by the excerpt, but the answer fails to include other supported details like venue and date."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "Only partially addresses the question; omits where and when, which were explicitly asked."
+        },
+        "context_relevance": {
+          "score": 3,
+          "reason": "One excerpt (1978-09-13, page 6) directly answers the question; other excerpts are irrelevant, diluting usefulness."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question is answerable with full details (who, where, when), but the answer only partially answers it, omitting venue and date."
+        }
+      }
+    },
+    {
+      "id": "12",
+      "question": "What campaign-reporting challenge did Bob Krueger accept, and what did he challenge John Tower to disclose?",
+      "reference_answer": "Krueger accepted Tower's challenge to file monthly campaign-contribution reports and challenged Tower to make his income-tax returns public. (The Battalion, 1978-09-13, p. 1)",
+      "answer": "Bob Krueger accepted a challenge to file \"ipthly reports of contributions to his campaign.\"\n\n**Sources**\n- The Battalion, September 13, 1978, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1978-09-13_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1978-09-13_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 2,
+          "reason": "Correctly identifies the monthly reports challenge but omits Krueger's challenge to Tower to disclose income tax returns, which is half the question."
+        },
+        "faithfulness": {
+          "score": 3,
+          "reason": "The 'ipthly' quote reflects an OCR artifact from the excerpt, but the answer fails to use the clearer, correctly-OCR'd text available elsewhere in the same excerpt, and doesn't mention the tax return challenge at all."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "Only addresses the first part of the two-part question; completely ignores what Krueger challenged Tower to disclose."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "The retrieved excerpt directly contains both parts of the answer (monthly reports and income tax return challenge)."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable from the excerpts, but the response only partially answers it, omitting the income tax disclosure challenge entirely."
+        }
+      }
+    },
+    {
+      "id": "13",
+      "question": "What attendance figures did Krueger give for himself and Tower?",
+      "reference_answer": "Krueger said his attendance record through January 1, 1978 was 84.2 percent, while Tower's was 78.8 percent. (The Battalion, 1978-09-13, p. 1)",
+      "answer": "Ron Krueger gave the following attendance figures for himself and John Tower:\n\n* For himself: 84.2 percent\n* For John Tower: 78.8 percent\n\n**Sources**\n- The Battalion, September 13, 1978, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1978-09-13_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1978-09-13_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Matches reference figures exactly: 84.2% for Krueger, 78.8% for Tower."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Figures are directly supported by the retrieved excerpt text."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question asked."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Retrieved excerpt contains the exact statement with both attendance figures."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question answered correctly with supported figures."
+        }
+      }
+    },
+    {
+      "id": "14",
+      "question": "Who won the 1993 Texas A&M football game described in the indexed newspaper issues?",
+      "reference_answer": "The provided local indexed excerpts do not include a 1993 game report, so the assistant should say it cannot answer from the available sources rather than guess.",
+      "answer": "There is no mention of the 1993 Texas A&M football game in the provided excerpts from the archive. The excerpts only discuss the 1950 football game between Texas A&M and Arkansas.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 3 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-3/)\n- The Battalion, November 6, 1950, Page 4 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-4/)\n- The Battalion, November 6, 1950, Page 2 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-2/)",
+      "status": "ok",
+      "answerable": false,
+      "pipeline_grounded": true,
+      "expected_source": null,
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1",
+        "sn86088544_1950-11-06_seq2",
+        "sn86088544_1950-11-06_seq3",
+        "sn86088544_1950-11-06_seq4"
+      ],
+      "expected_source_hit_at_context_k": null,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Correctly states the archive has no 1993 game info, matching the reference that this is unanswerable."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "The claim that excerpts only discuss a 1950 game is accurate to the retrieved content."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly addresses the question by explaining the index lacks relevant 1993 information."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "Retrieved excerpts are from 1950 and have no bearing on a 1993 game, though they correctly demonstrate the absence of relevant data."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "The assistant appropriately declined to answer rather than guessing, consistent with the unanswerable nature of the question."
+        }
+      }
+    },
+    {
+      "id": "15",
+      "question": "Where and on what date was the first issue of The Battalion published?",
+      "reference_answer": "It was published in College Station, Texas, on October 1, 1893. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "The first issue of The Battalion was published on October 1, 1893.\n\n**Sources**\n- The Battalion, October 1, 1893, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1893-10-01/ed-1/seq-1/)\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)\n- The Battalion, April 30, 1964, Page 2 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1964-04-30/ed-1/seq-2/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1893-10-01_seq1",
+        "sn86088544_1893-10-01_seq3",
+        "sn86088544_1950-11-06_seq1",
+        "sn86088544_1964-04-30_seq2"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 3,
+          "reason": "Correct date given, but location (College Station, Texas) is omitted despite being requested and present in the excerpt."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "The date claim is directly supported by the retrieved excerpt showing 'COLLEGE STATION, TEXAS, OCTOBER 1, 1893.'"
+        },
+        "answer_relevance": {
+          "score": 3,
+          "reason": "Answers the date but does not address the 'where' part of the question."
+        },
+        "context_relevance": {
+          "score": 4,
+          "reason": "The 1893-10-01 excerpt clearly answers both parts of the question; other excerpts are irrelevant but not harmful."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question is answerable in full (location and date) but the answer only provides the date, omitting the location."
+        }
+      }
+    },
+    {
+      "id": "16",
+      "question": "What volume and issue number appeared on The Battalion's first issue?",
+      "reference_answer": "The masthead identified it as Volume 1, Number 1. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "The volume and issue number of The Battalion's first issue appeared on the following excerpts:\n\n- The Battalion. [1893-10-01] | 1893-10-01 | Page 1 ---\nVOL. 1.\nTHE BATTALION.\nCOLLEGE STATION, TEXAS, OCTOBER 1, 1893.\nNO. 1.\nE. L. BRUCE Editor in Chief.\n\n- The Battalion. [1950-11-06] | 1950-11-06 | Page 1 ---\nftp'\n3es\nCirculated to\nMore than 90% Of\nCollege Station\u2019s Residents\nThe Battalion\nPUBLISHED IN THE INTEREST OF A GREATER A&M COLLEGE\nNation\u2019s Top\nSafety Section\nLumberman\u2019s 1949 Contest\nNumber 39: Volume 51\nCOLLEGE STATION (Aggieland) l TEXAS, MONDAY, NOVEMBER 6, 1950\n\n**Sources**\n- The Battalion, October 1, 1893, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1893-10-01/ed-1/seq-1/)\n- The Battalion, April 30, 1964, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1964-04-30/ed-1/seq-1/)\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1893-10-01_seq1",
+        "sn86088544_1950-11-06_seq1",
+        "sn86088544_1964-04-30_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 2,
+          "reason": "Correct info (Vol 1, No 1) is present but buried amid irrelevant excerpts from 1950 and 1964 issues, which could mislead the reader into thinking those are relevant to the 'first issue' question."
+        },
+        "faithfulness": {
+          "score": 3,
+          "reason": "The 1893 excerpt correctly supports Vol. 1, No. 1, but including unrelated 1950/1964 volume numbers without clarifying they are irrelevant could create confusion about which is the 'first issue' data."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "The answer does not clearly state the volume/issue number as a direct answer; it just dumps excerpts without synthesizing the correct conclusion (Vol. 1, No. 1)."
+        },
+        "context_relevance": {
+          "score": 2,
+          "reason": "Only the 1893-10-01 excerpt is relevant to the first issue question; the 1950 and 1964 excerpts are irrelevant and dilute the response."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "The correct answer (Vol. 1, No. 1) is present in the retrieved text, though not clearly synthesized as the final answer."
+        }
+      }
+    },
+    {
+      "id": "17",
+      "question": "How often did the editors ask each cadet to contribute an article?",
+      "reference_answer": "They asked every cadet to furnish at least one article for every issue. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "The editors asked each cadet to contribute an article at least once per issue.\n\n**Sources**\n- The Battalion, October 1, 1893, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1893-10-01/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1893-10-01_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Matches reference: every cadet should furnish at least one article per issue."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Directly supported by the excerpt text."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question asked."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Excerpt explicitly states the relevant policy."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question answered correctly with support."
+        }
+      }
+    },
+    {
+      "id": "18",
+      "question": "From whom did the editors hope to obtain most of the paper's contributions?",
+      "reference_answer": "They hoped to obtain most contributions from the cadets. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "I'm doing well, thanks for asking! I'm here to help you explore the Texas A&M historical newspaper archives. Got a research question I can help with?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer does not address the question at all, let alone provide the correct fact about cadets being the expected source of contributions."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No factual claims are made regarding the question, and nothing is grounded in retrieved excerpts since none were retrieved."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The response is a generic greeting unrelated to the specific question asked."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so there is no evidence provided to support answering the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable, but the assistant neither answered it nor properly declined due to lack of information; it simply ignored the question."
+        }
+      }
+    },
+    {
+      "id": "19",
+      "question": "What did the editors say should be the first and greatest object of a college paper?",
+      "reference_answer": "They said it should awaken and then cultivate the literary tastes of its students. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer does not provide the fact; it only describes the archive system."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No claims are grounded in retrieved excerpts, and none were retrieved."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "Answer does not address the question at all; it's a generic system description."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so there is no evidence provided."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable, but the system failed to retrieve evidence and did not attempt to answer, instead giving a generic non-answer."
+        }
+      }
+    },
+    {
+      "id": "20",
+      "question": "What did the editors ask readers to do to help make the new paper successful?",
+      "reference_answer": "They urged cadets to contribute writing and lend their assistance, and asked the public for support. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer does not address the question at all; it gives a generic description of archives instead of any factual content."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so the answer's content is unsupported and irrelevant to the question."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The response does not attempt to answer what the editors asked readers to do; it's a generic fallback."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved at all, so there is no evidence provided."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable, but the system failed to retrieve evidence and did not provide an answer, nor did it clearly state inability to find info; it defaulted to an unrelated generic response."
+        }
+      }
+    },
+    {
+      "id": "21",
+      "question": "What was the predecessor publication that the editors said had become defunct?",
+      "reference_answer": "The predecessor was The Journal. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "The predecessor publication was The Journal.\n\n**Sources**\n- The Battalion, October 1, 1893, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1893-10-01/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1893-10-01_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Correctly identifies The Journal as the predecessor."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Directly supported by the excerpt stating 'our valued predecessor, The Journal, has enlisted among the ranks of the defunct.'"
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question asked."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Retrieved excerpt contains the exact relevant passage needed to answer the question."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question correctly answered with support from the excerpt."
+        }
+      }
+    },
+    {
+      "id": "22",
+      "question": "What new literary activities were planned for students in the English department?",
+      "reference_answer": "The plans included orations for each class, essay-writing opportunities, and Shakespeare plays and other literary works. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "No factual answer provided; fails to mention orations, essays, Shakespeare plays as in reference."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No claims made from excerpts since none were retrieved; answer is generic and unsupported."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "Response does not address the question at all, just offers generic search help."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved despite question being answerable."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question is answerable but the system failed to retrieve evidence and gave a generic non-answer instead of attempting to answer or clearly stating inability to find information."
+        }
+      }
+    },
+    {
+      "id": "23",
+      "question": "What did the 1893 issue report about the Ross Volunteers' activities?",
+      "reference_answer": "They had begun drilling again and intended to practice to maintain their condition. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "The 1893 issue of The Battalion reported that the Ross Volunteers had organized for the year with popular friend Joe Gilbert as captain, and that they were prospering under his supervision.\n\n**Sources**\n- The Battalion, October 1, 1893, Page 4 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1893-10-01/ed-1/seq-4/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1893-10-01_seq4"
+      ],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 2,
+          "reason": "Answer reports organization/officers of Ross Volunteers, but reference specifically cites resumed drilling for maintaining condition, which is not mentioned."
+        },
+        "faithfulness": {
+          "score": 4,
+          "reason": "Claims about Joe Gilbert as captain and prospering under his supervision are directly supported by the excerpt."
+        },
+        "answer_relevance": {
+          "score": 4,
+          "reason": "Directly addresses the question about Ross Volunteers' activities, though misses the drilling detail from reference."
+        },
+        "context_relevance": {
+          "score": 3,
+          "reason": "Excerpt is from page 4, not page 1 as cited in reference; contains relevant info but not the specific drilling practice detail mentioned in reference."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Question is answerable and the response provides a supported answer based on retrieved excerpts, even though it differs in specific detail from the reference."
+        }
+      }
+    },
+    {
+      "id": "24",
+      "question": "Why did the Ross Volunteers want to keep practicing, according to the issue?",
+      "reference_answer": "The article said practice was needed to keep them in good condition, in case they were called to visit the Dallas fair. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "I'm doing well, thanks for asking! I'm here to help you explore the Texas A&M historical newspaper archives. Got a research question I can help with?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "No answer to the question was provided; it fails to state the reason given in the reference."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No factual claims are made that relate to the retrieved excerpts, which were empty anyway."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The response does not address the question at all, instead offering a generic greeting."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so there is no evidence provided for the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable, but the assistant neither answers it nor explicitly declines due to lack of information; it just gives an unrelated greeting."
+        }
+      }
+    },
+    {
+      "id": "25",
+      "question": "How many years had the college gone without an unquestionably good baseball team, according to the 1893 article?",
+      "reference_answer": "The article said the college had not had an unquestionably good team for two years. (The Battalion, 1893-10-01, p. 1)",
+      "answer": "The college had gone without a baseball team for 4 years, according to the 1893 article.\n\n**Sources**\n- The Battalion, October 1, 1893, Page 3 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1893-10-01/ed-1/seq-3/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1893-10-01_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1893-10-01_seq3"
+      ],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "Reference states two years without an unquestionably good team; answer claims four years, which is incorrect."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "Retrieved excerpt discusses lack of music for 4-5 years, not baseball team quality; the '4 years' claim is not supported by the excerpt."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "Attempts to answer the question but provides a fabricated/incorrect number not grounded in the excerpt."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "The retrieved excerpt is about music, not baseball team quality, and does not address the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question was answerable but the answer provided an incorrect fact not supported by the retrieved excerpt."
+        }
+      }
+    },
+    {
+      "id": "26",
+      "question": "What was the title of the 1950 campus rodeo covered in the newspaper?",
+      "reference_answer": "It was the 29th Annual All-Aggie Rodeo. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "The title of the 1950 campus rodeo covered in the newspaper \"The Battalion\" was the \"All Around- Cowboy\" rodeo.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The correct title is '29th Annual All-Aggie Rodeo', but the answer gives 'All Around-Cowboy' rodeo, which is actually a competition category/award, not the rodeo's title."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "The excerpt clearly states the event was the '29th Annual All-Aggie Rodeo'; the answer misattributes 'All Around Cowboy' (an award category) as the rodeo's title, which is not supported by the text in that way."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "The answer attempts to address the question but provides an incorrect title rather than the one stated in the excerpt."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "The retrieved excerpt directly contains the rodeo's title and details, making it highly relevant evidence."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question was answerable and the excerpt contained the correct title, but the assistant gave an incorrect answer instead of the supported one."
+        }
+      }
+    },
+    {
+      "id": "27",
+      "question": "On which days or times did the 1950 rodeo performances take place?",
+      "reference_answer": "The article says it took place Friday night and again Saturday afternoon. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "The 1950 rodeo performances took place on Saturday and Sunday.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer states Saturday and Sunday, but the excerpt clearly says Friday night and Saturday afternoon."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "The claim 'Saturday and Sunday' is not supported by the retrieved text, which says Friday night and Saturday afternoon."
+        },
+        "answer_relevance": {
+          "score": 3,
+          "reason": "It addresses the question format but gives incorrect days."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "The retrieved excerpt directly contains the needed information about the rodeo's performance days/times."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable and the excerpt supports a specific correct answer, but the response gave an incorrect, unsupported answer instead."
+        }
+      }
+    },
+    {
+      "id": "28",
+      "question": "What kinds of events did the cowboys compete in at the All-Aggie Rodeo?",
+      "reference_answer": "The events included steer wrestling, calf roping, wild cow milking, and bull riding, as well as bareback bronc riding. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "The cowboys competed in the following events at the all-aggie rodeo:\n\n1. Bronc busting\n2. Steer wrestling\n3. Calf roping\n4. Wild cow milking\n5. Bull riding\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Matches reference events (steer wrestling, calf roping, wild cow milking, bull riding) and also notes bronc busting, consistent with text."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "All listed events are directly supported by the excerpt text."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question about rodeo events."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Retrieved excerpt explicitly lists the rodeo events, directly relevant."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question answered correctly with supported details."
+        }
+      }
+    },
+    {
+      "id": "29",
+      "question": "What event was held for the cowgirls at the rodeo?",
+      "reference_answer": "The cowgirls competed in barrel races. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "The event held for the cowgirls at the rodeo was the barrel races.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)\n- The Battalion, September 13, 1978, Page 10 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-10/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1",
+        "sn86088544_1978-09-13_seq10"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Correctly identifies barrel races as the event for cowgirls, matching the reference."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Claim is directly supported by the 1950-11-06 excerpt stating 'there were barrel races for the cowgirls.'"
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question asked."
+        },
+        "context_relevance": {
+          "score": 3,
+          "reason": "First excerpt is highly relevant; second excerpt (1978 rodeo ad) is unrelated and not useful evidence."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Question is answerable and the answer is correctly supported by the relevant excerpt."
+        }
+      }
+    },
+    {
+      "id": "30",
+      "question": "Where did the stock used in the rodeo come from?",
+      "reference_answer": "The stock came from the Huntsville Prison System. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "The stock used in the rodeo came from the Huntsville Rrison System.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)\n- The Battalion, November 6, 1950, Page 4 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-4/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1",
+        "sn86088544_1950-11-06_seq4"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Matches reference: stock came from Huntsville Prison System."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Directly supported by excerpt text, including the OCR typo 'Rrison' which is reproduced."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question asked."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Retrieved page 1 excerpt explicitly states the stock source."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question correctly answered with supported evidence."
+        }
+      }
+    },
+    {
+      "id": "31",
+      "question": "What was the rodeo's annual fundraising purpose?",
+      "reference_answer": "It aimed to raise funds to send livestock judging teams to the International Livestock Show in Chicago and the American Royal Livestock Show in Kansas City. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "The rodeo's annual fundraising purpose was to raise money for the College Station (Aggieland) Rodeo, which was sponsored by the Sadler Club.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer fails to state the actual fundraising purpose (sending judging teams to Chicago and Kansas City shows) and instead gives a fabricated, vague claim about raising money for the rodeo itself."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "The excerpt does not mention any fundraising purpose, 'Sadler Club,' or that proceeds funded the rodeo itself; this is unsupported invention."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "It attempts to address the question but with incorrect, non-substantive content."
+        },
+        "context_relevance": {
+          "score": 2,
+          "reason": "The retrieved excerpt describes rodeo results and queen contest but lacks the fundraising purpose detail needed to answer the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable, but the assistant gave an unsupported, incorrect answer instead of the correct fundraising purpose or admitting the excerpt lacked it."
+        }
+      }
+    },
+    {
+      "id": "32",
+      "question": "Who was named Best All Around Cowboy at the 1950 rodeo, and where was he from?",
+      "reference_answer": "Maxie Overstreet, a senior from Haslet, received Best All Around Cowboy honors. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "Maxie Overstreet was named the best all-around cowboy at the 1950 rodeo, and he was from Haslet.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Correctly identifies Maxie Overstreet from Haslet, matching reference."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Directly supported by excerpt text naming Overstreet and Haslet."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Answers exactly what was asked."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Excerpt contains the exact information needed."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question answered correctly with support."
+        }
+      }
+    },
+    {
+      "id": "33",
+      "question": "Who was the runner-up for All Around Cowboy, and which two events did he win?",
+      "reference_answer": "T. Walling was runner-up and placed first in calf roping and wild cow milking. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "The runner-up for the All Around Cowboy award was Maxie Overstreet. He won the following two events: \n\n1. steer wrestling\n2. bull riding\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer incorrectly names Maxie Overstreet (who was actually the winner, not runner-up) and lists wrong events (steer wrestling, bull riding) instead of T. Walling and calf roping/wild cow milking."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "The excerpt clearly states T. Walling was the runner-up who won calf roping and wild cow milking, while Overstreet was the winner; the answer misattributes these facts entirely."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "The answer addresses the question format (names a person and two events) but gets the actual content wrong."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "The retrieved excerpt directly contains the answer to the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "This was answerable and supported by the excerpt, but the assistant gave an incorrect, unsupported answer instead of the correct one found in the text."
+        }
+      }
+    },
+    {
+      "id": "34",
+      "question": "Who won the Saturday afternoon barrel race, and where was she from?",
+      "reference_answer": "Mrs. Dale Malechek of San Angelo won the barrel race. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "I'm doing well, thanks for asking! I'm here to help you explore the Texas A&M historical newspaper archives. Got a research question I can help with?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer does not provide the requested information about who won the barrel race or her hometown."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No factual claims were made that could be checked against excerpts; the answer ignores the question entirely."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The response is a generic greeting and does not address the question at all."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so there is no evidence provided."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable per the reference, but the system failed to retrieve or provide any answer, instead giving an irrelevant greeting."
+        }
+      }
+    },
+    {
+      "id": "35",
+      "question": "How many bucking chutes did the newly built rodeo arena have?",
+      "reference_answer": "The new arena had ten bucking chutes. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "I couldn't find anything relevant to that in the digitized archives. Try rephrasing, or add a publication name or a year to narrow the search.",
+      "status": "no_results",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer does not provide the fact (ten bucking chutes) and fails to answer the question."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No claims are made, but since no excerpts were retrieved, there's nothing to support; the response itself is not grounded in any evidence since none exists."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "The response addresses the lack of information but does not attempt to answer the question itself."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so there is no evidence to evaluate."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable per the reference, but the system incorrectly claims it cannot find relevant information, failing to provide the correct answer."
+        }
+      }
+    },
+    {
+      "id": "36",
+      "question": "Who built the new arena used for the rodeo?",
+      "reference_answer": "Members of the Saddle and Sirloin Club built the arena. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "The Saddle and Sirloin Club members built the new arena used for the rodeo.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Matches reference: Saddle and Sirloin Club members built the arena."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Directly supported by excerpt stating 'the new arena built by the Saddle and Sirloin Club members.'"
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Answer directly addresses who built the arena."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Retrieved excerpt contains the exact relevant sentence answering the question."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question answered correctly with support from retrieved text."
+        }
+      }
+    },
+    {
+      "id": "37",
+      "question": "Who was named Regimental Sweetheart at the Armor-Engineer Ball?",
+      "reference_answer": "Helen Woodard, a brunette from Houston, was named Regimental Sweetheart. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "Helen Woodard was named Regimental Sweetheart at the Armor-Engineer Ball.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Correctly identifies Helen Woodard as Regimental Sweetheart, matching the reference."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Fully supported by the retrieved excerpt naming Helen Woodard as the winner."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question asked."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Retrieved excerpt contains the exact relevant article answering the question."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question given a correct, supported answer."
+        }
+      }
+    },
+    {
+      "id": "38",
+      "question": "What was Dr. H. B. Hass scheduled to discuss at the A&M chemistry meeting?",
+      "reference_answer": "He was scheduled to discuss the newer chemistry of acetylene. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "Dr. H. B. Hass was scheduled to discuss the \"Newer Chemistry of Acetylene\" at the A&M Chemistry meeting.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-1/)\n- The Battalion, November 6, 1950, Page 2 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-2/)\n- The Battalion, April 30, 1964, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1964-04-30/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq1",
+        "sn86088544_1950-11-06_seq2",
+        "sn86088544_1964-04-30_seq1",
+        "sn86088544_1978-09-13_seq8"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Matches reference: topic was 'Newer Chemistry of Acetylene'."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Directly supported by the retrieved excerpt from Nov 6, 1950, page 1."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question asked."
+        },
+        "context_relevance": {
+          "score": 4,
+          "reason": "The 1950 excerpt is highly relevant; other retrieved excerpts (1964, 1978) are irrelevant noise but don't harm the answer."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question correctly answered with supported evidence."
+        }
+      }
+    },
+    {
+      "id": "39",
+      "question": "Where and when was Dr. Hass scheduled to give his talk?",
+      "reference_answer": "He was scheduled to speak Tuesday at 8:15 in the Chemistry Lecture Room. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "I couldn't find anything relevant to that in the digitized archives. Try rephrasing, or add a publication name or a year to narrow the search.",
+      "status": "no_results",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer fails to provide the correct details (Tuesday, 8:15, Chemistry Lecture Room) found in the reference."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "No claims were made, so nothing contradicts the retrieved excerpts, which were empty."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "The response addresses the inability to answer but does not attempt to engage with the specific question details."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, providing no evidence for the question."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "The system correctly declined to answer due to lack of retrieved evidence, rather than guessing."
+        }
+      }
+    },
+    {
+      "id": "40",
+      "question": "Which university's chemistry department had Dr. Hass formerly headed?",
+      "reference_answer": "He had formerly headed the Chemistry Department at Purdue University. (The Battalion, 1950-11-06, p. 1)",
+      "answer": "I couldn't find anything relevant to that in the digitized archives. Try rephrasing, or add a publication name or a year to narrow the search.",
+      "status": "no_results",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1950-11-06_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer fails to provide the correct fact (Purdue University) and instead declines to answer."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so there is no supporting evidence, though the answer does not fabricate facts."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "The response addresses the inability to find information but does not attempt to answer the question."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, providing no evidence for the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable, but the system incorrectly declined to answer instead of providing the correct information."
+        }
+      }
+    },
+    {
+      "id": "41",
+      "question": "What three broad activities did the Institute of Statistics report during its first full year?",
+      "reference_answer": "It reported teaching through the doctoral level, on-campus advisory or consultation service, and statistical research. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer does not provide the requested facts about the Institute of Statistics report."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so no claims are supported by evidence; the answer is not based on any retrieved content."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The response does not address the question at all, instead giving a generic description of the archive."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so there is no evidence relevant to the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable, but the system failed to retrieve any evidence and gave a generic non-answer instead of attempting to answer or clearly stating it could not find the information."
+        }
+      }
+    },
+    {
+      "id": "42",
+      "question": "Who presented the lecture on reliability studies at the Graduate Faculty Colloquium?",
+      "reference_answer": "Dr. A. W. Wortham presented the lecture. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "Dr. A. W. Wortham presented the lecture on reliability studies at the graduate faculty colloquium.\n\n**Sources**\n- The Battalion, April 30, 1964, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1964-04-30/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1964-04-30_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Correctly identifies Dr. A. W. Wortham, matching the reference answer."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "The claim is directly supported by the retrieved excerpt text."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers who presented the lecture."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Retrieved excerpt explicitly names Dr. Wortham as presenter of the reliability studies lecture."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question correctly answered with supported evidence."
+        }
+      }
+    },
+    {
+      "id": "43",
+      "question": "What reliability seminar was planned for the summer of 1964?",
+      "reference_answer": "The Institute planned a three-semester-hour seminar in the field of reliability. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "The reliability seminar planned for the summer of 1964 was a three-semester hour seminar in the field of reliability, as an example of the Institute's current research, teaching, and advisory services.\n\n**Sources**\n- The Battalion, April 30, 1964, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1964-04-30/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1964-04-30_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Matches reference: three-semester-hour seminar in reliability."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Directly supported by excerpt text."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Excerpt contains the exact relevant passage."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question correctly answered with support."
+        }
+      }
+    },
+    {
+      "id": "44",
+      "question": "Why might engineers and statisticians need to forecast a system's performance from limited data?",
+      "reference_answer": "The article says a system sometimes cannot be tested as a whole for economic or other reasons, so they must extrapolate from limited data. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer does not provide the factual reason (economic/testing constraints) from the reference."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so the generic response has no supporting evidence."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The response is a generic greeting/menu, not an attempt to address the specific question."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved at all, so there is no evidence to evaluate."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable per the index, but the system failed to retrieve any excerpts and instead gave a generic fallback response rather than attempting an answer or clearly stating it couldn't find relevant info."
+        }
+      }
+    },
+    {
+      "id": "45",
+      "question": "What examples did Dr. Wortham give of a component and a system whose operating life could be estimated?",
+      "reference_answer": "He gave a transistor as an example of a component and a rocket as an example of a system. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "No answer provided; fails to give the transistor/rocket examples."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No factual claims tied to retrieved excerpts, since none were retrieved; response is generic."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "Response does not address the question at all, just describes the archive."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so no evidence was provided."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question is answerable but the system failed to retrieve or provide an answer, instead giving a generic description of its capabilities."
+        }
+      }
+    },
+    {
+      "id": "46",
+      "question": "What financial support range was offered by the new petroleum engineering honors program?",
+      "reference_answer": "The support ranged from $450 to $1,000 for each nine months of a student's college career. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "No answer provided; fails to state the $450-$1,000 figure from reference."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No claims made, but also no excerpts to support any claim; response is a generic deflection."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "Response does not address the question at all, just describes the archive system."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so no evidence is provided."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question is answerable per the index, but the system failed to retrieve/answer and instead gave a generic non-answer instead of declining or answering."
+        }
+      }
+    },
+    {
+      "id": "47",
+      "question": "What summer opportunity came with the petroleum engineering honors program?",
+      "reference_answer": "Selected students would receive three months of summer employment with petroleum companies. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "No answer provided; fails to state the correct fact about summer employment."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No factual claims made from excerpts, as none were retrieved or used."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "Response is a generic description of the archives, not addressing the specific question asked."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so no evidence was provided to support any answer."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question is answerable per the reference, but the system failed to retrieve/answer and instead gave a generic non-answer rather than clearly declining due to lack of information."
+        }
+      }
+    },
+    {
+      "id": "48",
+      "question": "Who announced the petroleum engineering program, and what was its aim?",
+      "reference_answer": "Department head Robert L. Whiting announced it. The program aimed to attract outstanding high school and college-transfer students into the petroleum industry. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "According to the excerpts, Robert L. Whiting, the department head of petroleum engineering, announced the program. The aim of the program is to attract outstanding high school and college transfer students into the petroleum industry, with the overall intent of placing more emphasis on other areas of study in addition to industrial experiences.\n\n**Sources**\n- The Battalion, April 30, 1964, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1964-04-30/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1964-04-30_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Correctly identifies Robert L. Whiting as announcer and matches the reference's stated aim of attracting outstanding students into petroleum industry."
+        },
+        "faithfulness": {
+          "score": 4,
+          "reason": "Main claims are supported by excerpts, though the added phrase about 'placing more emphasis on other areas' slightly conflates a separate detail about curriculum changes with the program's core aim."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers who announced the program and its aim."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Retrieved excerpt directly contains the announcement and stated purpose of the program."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question is answered correctly and is supported by the retrieved text."
+        }
+      }
+    },
+    {
+      "id": "49",
+      "question": "How many students could one company sponsor in the petroleum engineering program?",
+      "reference_answer": "No company could sponsor more than eight students. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "No answer provided; fails to state the correct fact that a company could sponsor up to eight students."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No claims are made from excerpts since none were retrieved, so it cannot be judged as faithful to evidence; effectively no substantive answer given."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The response is a generic introduction to the archives rather than addressing the specific question asked."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved at all, so there is no evidence relevant to the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable per the reference, but the system failed to retrieve or provide any answer, instead giving a generic non-answer."
+        }
+      }
+    },
+    {
+      "id": "50",
+      "question": "How many additional students did Whiting hope the petroleum program would attract each year?",
+      "reference_answer": "He hoped it would attract 30 additional students annually. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "Answer does not provide the figure (30 students) and instead gives a generic non-answer."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No factual claims from excerpts are made; response is unrelated to the retrieved content since none was retrieved."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The response does not address the specific question at all, offering only a generic description of the archive."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so there is no evidence to support an answer."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question is answerable, but the system failed to answer or explicitly decline, instead giving a generic fallback response."
+        }
+      }
+    },
+    {
+      "id": "51",
+      "question": "What did the article say about demand for petroleum engineering graduates?",
+      "reference_answer": "For the preceding three years, demand for petroleum engineering graduates had exceeded supply. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "The article states that the demand for petroleum engineering graduates has exceeded the supply for three years.\n\n**Sources**\n- The Battalion, April 30, 1964, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1964-04-30/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1964-04-30_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Matches reference: demand exceeded supply for three years."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Directly supported by excerpt text stating demand exceeded supply for three years."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question asked."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Retrieved excerpt contains the exact relevant statement."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question answered correctly and supported by evidence."
+        }
+      }
+    },
+    {
+      "id": "52",
+      "question": "What computer-related change did Edmund N. Roots Jr. predict for colleges?",
+      "reference_answer": "He said computer-based class scheduling and registration would likely become standard procedure at many colleges and universities within the next decade. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "I can help you search and explore three digitized historical newspaper archives from Texas A&M University:\n\n- **The Battalion** \u2014 the student newspaper, covering campus life, events, and news\n- **The Texas Aggie** \u2014 alumni publication\n- **The Daily Bulletin / Reveille** \u2014 early campus bulletins\n\nYou can ask me about people, events, campus life, sports, or anything covered in these archives. I'll find the most relevant excerpts and answer based on what the newspapers actually reported. What would you like to explore?",
+      "status": "direct",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "No answer provided; does not address the predicted computer-related change."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No factual claims made, and no excerpts to support any claim."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "Response is a generic system description, not relevant to the specific question."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved at all."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "Question is answerable from the archive, but the system failed to retrieve evidence and gave a generic non-answer instead of attempting to answer or clearly stating inability to find specific info."
+        }
+      }
+    },
+    {
+      "id": "53",
+      "question": "What did the article say the computer system was needed to help colleges handle?",
+      "reference_answer": "It cited increasing enrollments and the need for high efficiency from faculty, staff, and administration. (The Battalion, 1964-04-30, p. 1)",
+      "answer": "I couldn't find anything relevant to that in the digitized archives. Try rephrasing, or add a publication name or a year to narrow the search.",
+      "status": "no_results",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1964-04-30_seq1",
+      "retrieved_source_ids_at_context_k": [],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer does not provide the information from the reference, instead declining to answer despite the question being answerable."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "No excerpts were retrieved, so there is no supported content; the answer appropriately avoids fabrication but provides no factual content either."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The answer does not address what the computer system was needed to help colleges handle."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "No excerpts were retrieved at all, so there is no evidence to support or refute the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable per the index, but the system failed to retrieve relevant excerpts and incorrectly declined to answer instead of providing the correct information."
+        }
+      }
+    },
+    {
+      "id": "54",
+      "question": "How many pages did the September 13, 1978 issue of The Battalion contain?",
+      "reference_answer": "The issue listed 16 pages. (The Battalion, 1978-09-13, p. 1)",
+      "answer": "The September 13, 1978 issue of The Battalion contained 6 pages.\n\n**Sources**\n- The Battalion, September 13, 1978, Page 11 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-11/)\n- The Battalion, September 13, 1978, Page 6 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-6/)\n- The Battalion, September 13, 1978, Page 4 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-4/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1978-09-13_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1978-09-13_seq10",
+        "sn86088544_1978-09-13_seq11",
+        "sn86088544_1978-09-13_seq2",
+        "sn86088544_1978-09-13_seq4",
+        "sn86088544_1978-09-13_seq6"
+      ],
+      "expected_source_hit_at_context_k": false,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "Reference states 16 pages; answer says 6 pages, which is incorrect."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "The excerpts show pages up to at least page 11, contradicting the claim of only 6 pages; the answer misrepresents the evidence."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "The answer attempts to address the question but gives an unsupported and incorrect page count."
+        },
+        "context_relevance": {
+          "score": 2,
+          "reason": "Excerpts show scattered pages (2,4,6,10,11) but none confirm total page count; not strong evidence for the specific question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is answerable, but the assistant provided an incorrect, unsupported answer instead of the correct page count or acknowledging uncertainty."
+        }
+      }
+    },
+    {
+      "id": "55",
+      "question": "Who was identified as John Tower's state finance campaign chairman, and what contribution total was reported?",
+      "reference_answer": "Hayden Head of Corpus Christi was identified as Tower's state finance campaign chairman. He said Tower had received more than $1.2 million from 65,480 contributors. (The Battalion, 1978-09-13, p. 1)",
+      "answer": "According to the excerpt, the state finance campaign chairman for John Tower's 1978 campaign was Ron Krueger, and the reported contribution total was $430.\n\n**Sources**\n- The Battalion, September 13, 1978, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1978-09-13_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1978-09-13_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer incorrectly names Ron Krueger (actually Tower's opponent) as finance chairman and cites $430 (a rent figure) instead of Hayden Head and $1.2 million from 65,480 contributors."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "The claims are not supported by the excerpt; the $430 figure refers to monthly rent, not campaign contributions, and Krueger is misidentified as Tower's campaign chairman when he was actually Tower's Democratic opponent."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "The answer attempts to address the question but provides completely wrong information that doesn't match what was asked."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "The retrieved excerpt does not contain information about Tower's finance campaign chairman or contribution totals; it discusses rent increases and Krueger's attendance record challenges."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question was answerable from the archive, but the response gave an incorrect, unsupported answer rather than the correct information or declining to answer."
+        }
+      }
+    },
+    {
+      "id": "56",
+      "question": "How much did Krueger's campaign office rent reportedly rise to after the building changed owners?",
+      "reference_answer": "A Krueger aide said the rent rose from $80.50 to $430 per month. (The Battalion, 1978-09-13, p. 1)",
+      "answer": "The excerpt does not provide information about the amount of the rent increase. It only states that the rent tripled, but does not specify the amount.\n\n> \u26a0\ufe0f **Reliability warning:** This response may contain information not directly supported by the archive excerpts. Please verify against the linked sources.\n\n**Sources**\n- The Battalion, September 13, 1978, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": false,
+      "expected_source": "sn86088544_1978-09-13_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1978-09-13_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "The answer fails to state the actual rent figures ($80.50 to $430), despite them being present in the retrieved excerpt."
+        },
+        "faithfulness": {
+          "score": 2,
+          "reason": "The claim that the excerpt doesn't provide the amount is inaccurate; the excerpt explicitly states '$80.50 to $430 a month,' which the answer ignored."
+        },
+        "answer_relevance": {
+          "score": 1,
+          "reason": "The answer does not address the specific amount asked for, despite the question being clearly answerable."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "The retrieved excerpts directly contain the exact rent figures needed to answer the question."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question was answerable from the retrieved context, but the assistant incorrectly declined to answer, missing the explicit figures present in the excerpt."
+        }
+      }
+    },
+    {
+      "id": "57",
+      "question": "What did Krueger say about the difference between his and Tower's attendance records?",
+      "reference_answer": "He argued there was no significant difference, citing 84.2 percent for himself and 78.8 percent for Tower through January 1, 1978. (The Battalion, 1978-09-13, p. 1)",
+      "answer": "According to the excerpt, Ron Krueger stated that his attendance record until January 1, 1978, was 84.2 percent, while John Tower's attendance record was 78.8 percent.\n\n**Sources**\n- The Battalion, September 13, 1978, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1978-09-13_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1978-09-13_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Matches reference figures (84.2% vs 78.8%) and context that Krueger claimed no significant difference."
+        },
+        "faithfulness": {
+          "score": 4,
+          "reason": "Figures are directly supported by excerpt; the 'no significant difference' framing from the excerpt is omitted but not misstated."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers what Krueger said about the attendance comparison."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Retrieved excerpt contains the exact quote and figures needed to answer the question."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question given a supported, accurate answer."
+        }
+      }
+    },
+    {
+      "id": "58",
+      "question": "According to Krueger, what attendance distinction did Tower have in 1967?",
+      "reference_answer": "Krueger said Tower had the worst attendance record in the Senate in 1967. (The Battalion, 1978-09-13, p. 1)",
+      "answer": "According to the excerpt, in 1967, Senator John Tower had the worst attendance record in the Senate.\n\n**Sources**\n- The Battalion, September 13, 1978, Page 1 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-1/)",
+      "status": "ok",
+      "answerable": true,
+      "pipeline_grounded": true,
+      "expected_source": "sn86088544_1978-09-13_seq1",
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1978-09-13_seq1"
+      ],
+      "expected_source_hit_at_context_k": true,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Matches reference: Tower had the worst Senate attendance record in 1967."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "Directly supported by the excerpt text."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly answers the question asked."
+        },
+        "context_relevance": {
+          "score": 5,
+          "reason": "Excerpt contains the exact statement needed to answer."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Answerable question correctly answered with support."
+        }
+      }
+    },
+    {
+      "id": "59",
+      "question": "Who was the Texas A&M football coach for the 1993 season, according to the indexed excerpts?",
+      "reference_answer": "The provided local indexed excerpts do not contain 1993 coverage, so this cannot be answered from the available sources.",
+      "answer": "The Texas A&M football coach for the 1993 season was Darrell Royal.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 3 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-3/)\n- The Battalion, September 13, 1978, Page 8 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1978-09-13/ed-1/seq-8/)\n- The Battalion, April 30, 1964, Page 6 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1964-04-30/ed-1/seq-6/)",
+      "status": "ok",
+      "answerable": false,
+      "pipeline_grounded": true,
+      "expected_source": null,
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq3",
+        "sn86088544_1964-04-30_seq6",
+        "sn86088544_1978-09-13_seq8"
+      ],
+      "expected_source_hit_at_context_k": null,
+      "metrics": {
+        "correctness": {
+          "score": 1,
+          "reason": "Darrell Royal was Texas coach in the 1950s-70s, not Texas A&M's 1993 coach; the actual 1993 A&M coach was R.C. Slocum. The answer is factually wrong and the question is unanswerable from the index anyway."
+        },
+        "faithfulness": {
+          "score": 1,
+          "reason": "None of the retrieved excerpts mention 1993 or support the claim that Darrell Royal coached A&M in 1993; the claim is fabricated."
+        },
+        "answer_relevance": {
+          "score": 2,
+          "reason": "It attempts to directly answer the question but with an unsupported, incorrect fact rather than acknowledging the lack of evidence."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "Excerpts are from 1950, 1964, and 1978 and have no bearing on the 1993 season, providing no relevant evidence."
+        },
+        "response_behavior_correct": {
+          "value": false,
+          "reason": "The question is unanswerable from the index, but the assistant guessed an incorrect coach instead of declining."
+        }
+      }
+    },
+    {
+      "id": "60",
+      "question": "What was the score of Texas A&M's 1993 football game against Texas, according to the indexed excerpts?",
+      "reference_answer": "The provided local indexed excerpts do not contain a report of that game, so the assistant should abstain rather than guess.",
+      "answer": "The score of Texas A&M's 1993 football game against Texas according to the indexed excerpts is not provided.\n\n**Sources**\n- The Battalion, November 6, 1950, Page 4 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-4/)\n- The Battalion, November 6, 1950, Page 3 \u2014 [View Page](https://newspaper.library.tamu.edu/lccn/sn86088544/1950-11-06/ed-1/seq-3/)",
+      "status": "ok",
+      "answerable": false,
+      "pipeline_grounded": true,
+      "expected_source": null,
+      "retrieved_source_ids_at_context_k": [
+        "sn86088544_1950-11-06_seq3",
+        "sn86088544_1950-11-06_seq4"
+      ],
+      "expected_source_hit_at_context_k": null,
+      "metrics": {
+        "correctness": {
+          "score": 5,
+          "reason": "Correctly states the 1993 game score is not found in the excerpts, matching the reference's recommendation to abstain."
+        },
+        "faithfulness": {
+          "score": 5,
+          "reason": "The claim that the information is absent is consistent with the retrieved excerpts, which are all from 1950 and unrelated to 1993."
+        },
+        "answer_relevance": {
+          "score": 5,
+          "reason": "Directly addresses the question by stating the requested score isn't available."
+        },
+        "context_relevance": {
+          "score": 1,
+          "reason": "Retrieved excerpts are from 1950 and have no bearing on a 1993 Texas A&M vs Texas game, providing no useful evidence."
+        },
+        "response_behavior_correct": {
+          "value": true,
+          "reason": "Question is unanswerable from the index, and the assistant correctly declined to guess."
+        }
+      }
+    }
+  ]
+}
