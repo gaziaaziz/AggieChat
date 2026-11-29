@@ -332,7 +332,11 @@ def main() -> int:
     parser.add_argument(
         "--input", type=Path, default=BASE_DIR / "aggiechat_eval_set.csv"
     )
-    parser.add_argument("--output", type=Path, default=BASE_DIR / "eval_results.json")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=BASE_DIR / "evaluation" / "results" / "eval_results.json",
+    )
     parser.add_argument(
         "--base-url",
         default=os.getenv("TAMUS_API_BASE_URL", DEFAULT_TAMUS_BASE_URL),
