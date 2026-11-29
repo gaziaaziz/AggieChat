@@ -5,16 +5,17 @@ import chromadb
 from datetime import datetime
 
 from config import (
-    OLLAMA_URL, EMBED_MODEL, OLLAMA_HOST,
+    OLLAMA_URL, EMBED_MODEL,
     CHROMA_DIR, COLLECTION_NAME,
     MAX_CONTEXT_CHUNKS, MAX_SOURCES,
     MIN_SCORE_THRESHOLD, MAX_HISTORY_TURNS,
-    OLLAMA_LLM_URL, LLM_MODEL, TEMPERATURE,
+    TEMPERATURE,
     EMBED_TIMEOUT, LLM_TIMEOUT,
     BASE_URL, TITLES,
     HYBRID_ENABLED, VECTOR_TOP_K, BM25_TOP_K, RRF_K,
     MIN_FILTERED_RESULTS, HALLUCINATION_CHECK_ENABLED,
 )
+from llm import llm
 from reranker import rerank_chunks
 from filters import extract_filters
 from bm25_search import bm25_search
@@ -40,19 +41,8 @@ def _chunk_key(chunk: dict) -> str:
 
 
 def _post_llm(messages: list[dict], temperature: float, timeout: int = LLM_TIMEOUT) -> str:
-    """One non-streaming chat call to Ollama; returns the message text."""
-    resp = requests.post(
-        OLLAMA_LLM_URL,
-        json={
-            "model":    LLM_MODEL,
-            "messages": messages,
-            "stream":   False,
-            "options":  {"temperature": temperature},
-        },
-        timeout=timeout,
-    )
-    resp.raise_for_status()
-    return resp.json()["message"]["content"]
+    """One non-streaming generation via the configured LLM backend (see llm.py)."""
+    return llm.chat(messages, temperature=temperature, timeout=timeout)
 
 
 def _parse_json(raw: str) -> dict:
@@ -711,7 +701,7 @@ def run_query(
         }
 
     except requests.exceptions.ConnectionError:
-        return _error_result(raw_query, f"Could not connect to Ollama. Make sure it is running at {OLLAMA_HOST}.")
+        return _error_result(raw_query, "Could not reach the search service. Make sure Ollama is running for embeddings.")
 
     except requests.exceptions.Timeout:
         return _error_result(raw_query, "The language model took too long to respond. Please try again.")

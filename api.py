@@ -15,11 +15,11 @@ from config import (
     COLLECTION_NAME,
     LLM_MODEL,
     LLM_TIMEOUT,
-    OLLAMA_LLM_URL,
     TEMPERATURE,
     TITLES,
     TOP_K,
 )
+from llm import llm
 from rag_pipeline import (
     NO_RESULTS_MESSAGE,
     RELIABILITY_WARNING,
@@ -119,12 +119,20 @@ def _event(payload: dict) -> str:
 def _stream_rag(question: str, history: list[dict]) -> Iterator[str]:
     """
     Run the same retrieval as run_query() (filters, hybrid search, rerank), then stream
-    the LLM response token by token via Ollama's streaming API.
+    the LLM response token by token (TAMU ChatOpenAI, or Ollama when LLM_BACKEND=ollama).
     After streaming: a "warning" event if the grounding check fails, then the sources.
     """
-    clean_query     = rewrite_query(question)
-    search_query    = contextualize_query(clean_query, history)
-    reranked_chunks = retrieve_context(search_query)
+    try:
+        clean_query     = rewrite_query(question)
+        search_query    = contextualize_query(clean_query, history)
+        reranked_chunks = retrieve_context(search_query)
+    except Exception as e:
+        # Embedding/retrieval failures (e.g. Ollama missing the embed model) must not
+        # abort the HTTP stream, or the client sees "Response ended prematurely".
+        print(f"[stream] retrieval failed: {e!r}")
+        yield _event({"type": "error", "content": "Search failed. Check that Ollama is running and the embedding model is pulled."})
+        yield _event({"type": "done"})
+        return
 
     if not reranked_chunks:
         yield _event({"type": "token", "content": NO_RESULTS_MESSAGE})
@@ -140,36 +148,13 @@ def _stream_rag(question: str, history: list[dict]) -> Iterator[str]:
 
     answer_parts: list[str] = []
     try:
-        resp = requests.post(
-            OLLAMA_LLM_URL,
-            json={
-                "model":    LLM_MODEL,
-                "messages": messages,
-                "stream":   True,
-                "options":  {"temperature": TEMPERATURE}
-            },
-            stream=True,
-            timeout=LLM_TIMEOUT
-        )
-        resp.raise_for_status()
-
-        for line in resp.iter_lines():
-            if not line:
-                continue
-            try:
-                data = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-
-            token = data.get("message", {}).get("content", "")
-            if token:
-                answer_parts.append(token)
-                yield _event({"type": "token", "content": token})
-
-            if data.get("done"):
-                break
+        for token in llm.stream(messages, temperature=TEMPERATURE, timeout=LLM_TIMEOUT):
+            answer_parts.append(token)
+            yield _event({"type": "token", "content": token})
 
     except Exception as e:
+        from traceback import print_exc
+        print_exc()
         print(f"[stream] LLM stream failed: {e!r}")
         yield _event({"type": "error", "content": "The language model request failed. Please try again."})
         yield _event({"type": "done"})

@@ -37,6 +37,13 @@ OLLAMA_LLM_URL = f"{OLLAMA_HOST}/api/chat"
 EMBED_TIMEOUT  = 30    # seconds
 LLM_TIMEOUT    = 120   # seconds
 LLM_MODEL       = "llama3.1:8b"
+
+# Chat LLM backend for /chat/stream. "tamu" (ChatOpenAI via TAMU endpoint) or "ollama".
+# Set LLM_BACKEND=ollama in the environment to switch back to local Ollama.
+LLM_BACKEND     = os.environ.get("LLM_BACKEND", "tamu").strip().lower()
+TAMU_MODEL      = "protected.gpt-5.6-sol"
+TAMU_BASE_URL   = "https://chat-api.tamu.ai/api"
+MAX_TOKENS      = 1024
 TOP_K           = 15
 TEMPERATURE     = 0.1
 MAX_HISTORY_TURNS = 6   # max individual messages (3 exchanges) to keep in prompt
