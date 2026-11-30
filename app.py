@@ -1,4 +1,6 @@
+import html
 import json
+import re
 import uuid
 import requests
 import streamlit as st
@@ -219,19 +221,32 @@ def load_recent(recent: dict):
     st.session_state.messages   = list(recent["messages"])
 
 def render_sources(sources_md: str):
-    """Render the sources block beneath an assistant message."""
+    """Render the sources block beneath an assistant message as clickable links."""
     if not sources_md:
         return
-    import re
-    # Strip the **Sources** header — we render our own styled label
-    lines = sources_md.strip().split("\n")
-    lines = [l for l in lines if not l.strip().startswith("**Sources**")]
-    inner = "\n".join(lines).strip()
-    if inner:
+    # Each source line looks like: "- <Title>, <Date>, Page N — [View Page](<url>)".
+    # Markdown links are not parsed inside raw HTML blocks, so build <a> tags directly.
+    link_re = re.compile(r"^-\s+(.*?)\s+—\s+\[View Page\]\((https?://[^)\s]+)\)\s*$")
+    items = []
+    for line in sources_md.strip().split("\n"):
+        line = line.strip()
+        if not line.startswith("- "):
+            continue
+        m = link_re.match(line)
+        if m:
+            label, url = m.group(1), m.group(2)
+            items.append(
+                f'<li>{html.escape(label)} — '
+                f'<a href="{html.escape(url, quote=True)}" target="_blank" '
+                f'rel="noopener noreferrer">View Page</a></li>'
+            )
+        else:
+            items.append(f"<li>{html.escape(line[2:])}</li>")
+    if items:
         st.markdown(
             f'<div class="sources-block">'
             f'<span class="sources-label">Sources</span>'
-            f'{inner}'
+            f'<ul>{"".join(items)}</ul>'
             f'</div>',
             unsafe_allow_html=True
         )
