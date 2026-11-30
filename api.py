@@ -29,6 +29,7 @@ from rag_pipeline import (
     contextualize_query,
     detect_hallucination,
     handle_direct,
+    is_no_answer,
     retrieve_context,
     rewrite_query,
     run_query,
@@ -160,7 +161,15 @@ def _stream_rag(question: str, history: list[dict]) -> Iterator[str]:
         yield _event({"type": "done"})
         return
 
-    verdict = detect_hallucination("".join(answer_parts), reranked_chunks)
+    answer_text = "".join(answer_parts)
+
+    # If the excerpts do not answer the question, the retrieved sources are not relevant.
+    if is_no_answer(answer_text):
+        yield _event({"type": "sources", "content": ""})
+        yield _event({"type": "done"})
+        return
+
+    verdict = detect_hallucination(answer_text, reranked_chunks)
     if not verdict["grounded"]:
         yield _event({"type": "warning", "content": RELIABILITY_WARNING.strip()})
 

@@ -316,6 +316,28 @@ def build_sources_block(chunks: list[dict], max_sources: int = MAX_SOURCES) -> s
 
     return "\n\n**Sources**\n" + "\n".join(sources)
 
+#NO-ANSWER DETECTION
+# Phrases the LLM uses when the excerpts do not answer the question. In that case
+# the sources are not relevant, so they are not shown.
+_NO_ANSWER_RE = re.compile(
+    r"\b(?:"
+    r"(?:the\s+)?(?:provided\s+|given\s+|available\s+|retrieved\s+)?"
+    r"(?:excerpts?|sources?|archive\s+excerpts|newspaper\s+excerpts|articles?|passages?)"
+    r"\s+(?:do\s+not|does\s+not|don'?t|doesn'?t|contain\s+no|contains\s+no|"
+    r"provide\s+no|provides\s+no|offer\s+no|offers\s+no|have\s+no|has\s+no)\b"
+    r"|no\s+(?:reporting|mention|information|record|records|coverage|details|references?|evidence)"
+    r"\s+(?:about|on|of|regarding|concerning|related\s+to|in)\b"
+    r"|(?:couldn'?t|could\s+not|cannot|can'?t|unable\s+to)\s+(?:find|determine|answer|identify)\b"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def is_no_answer(text: str) -> bool:
+    """True when the LLM answer says the excerpts do not cover the question."""
+    return bool(_NO_ANSWER_RE.search(text or ""))
+
+
 #BUILD PROMPT
 def _strip_appendix(text: str) -> str:
     """Remove the appended reliability warning and **Sources** block from a stored answer."""
@@ -687,7 +709,10 @@ def run_query(
         prose_only    = response.split("\n\n**Sources**")[0]
         hallucination = detect_hallucination(prose_only, reranked_chunks[:MAX_CONTEXT_CHUNKS])
 
-        if not hallucination["grounded"]:
+        if is_no_answer(prose_only):
+            # The excerpts do not answer the question, so the sources are not relevant.
+            response = prose_only
+        elif not hallucination["grounded"]:
             response = prose_only + RELIABILITY_WARNING + build_sources_block(reranked_chunks)
 
         return {
